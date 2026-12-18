@@ -1,8 +1,7 @@
-# Group A - Experiment 3: A* Search for the 8-Puzzle
 
 import heapq
 
-start = (1, 2, 3, 4, 0, 6, 7, 5, 8)  # 0 represents the blank tile.
+start = (1, 2, 3, 4, 0, 6, 7, 5, 8)
 goal = (1, 2, 3, 4, 5, 6, 7, 8, 0)
 
 
@@ -20,16 +19,14 @@ def manhattan_distance(state):
     return distance
 
 
-# Each heap item contains the f-score, path cost, and puzzle state.
 frontier = [(manhattan_distance(start), 0, start)]
 cost = {start: 0}
 parent = {start: None}
-directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]  # Right, Down, Left, Up
+directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]
 
 while frontier:
     estimated_total, moves_so_far, state = heapq.heappop(frontier)
 
-    # Skip an older heap entry if a better route to this state was found.
     if moves_so_far != cost[state]:
         continue
 
@@ -77,3 +74,22 @@ if goal in parent:
             print(" ".join(row))
 else:
     print("No solution found.")
+
+"""
+EXPLANATION AND THEORY: This practical solves the 8-puzzle using A* search and the Manhattan-distance heuristic. A
+puzzle state is represented as a tuple of nine values, with 0 representing the blank and each
+numbered tile occupying one of the remaining positions. A* uses the evaluation function f(n) =
+g(n) + h(n), where g(n) is the actual number of moves from the initial state and h(n) is the
+estimated number of moves remaining. The Manhattan-distance heuristic adds, for every numbered
+tile, the absolute difference between its current row and goal row plus the difference between
+its current column and goal column; the blank tile is ignored.
+
+Python heapq stores states in a priority queue ordered by f(n), allowing the state with the
+smallest estimated total cost to be explored first. Valid moves swap the blank with adjacent
+tiles to the Right, Down, Left, or Up. The cost dictionary remembers the lowest known g(n) for
+each state, the parent dictionary records the state from which a better state was reached, and
+duplicate or outdated entries are avoided. When the goal state is removed, the parent links are
+reversed to reconstruct the complete solution path.
+
+A* is informed search because it combines the known path cost with a heuristic estimate.
+"""

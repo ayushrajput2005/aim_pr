@@ -1,6 +1,4 @@
-# Group A - Experiment 2: Model-Based Grid Navigation
 
-# The world is known to the environment, but the agent discovers it by sensing.
 world = [
     ["S", ".", ".", "#"],
     [".", "#", ".", "."],
@@ -13,8 +11,8 @@ goal = (3, 3)
 position = start
 visited = {start}
 known = {start: "Free"}
-route = [start]  # The route is also the stack used for backtracking.
-directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]  # Right, Down, Left, Up
+route = [start]
+directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]
 rows = len(world)
 columns = len(world[0])
 
@@ -25,7 +23,6 @@ while route:
 
     next_position = None
 
-    # Sense neighboring cells and remember whether each is blocked or free.
     for row_change, column_change in directions:
         row = position[0] + row_change
         column = position[1] + column_change
@@ -63,3 +60,21 @@ if position == goal:
 
 blocked_cells = sorted(cell for cell in known if known[cell] == "Blocked")
 print("Discovered blocked cells:", blocked_cells)
+
+"""
+EXPLANATION AND THEORY: This practical implements a model-based intelligent agent that explores a 4 × 4 grid containing
+a start, a goal, free cells, and obstacles. The agent starts at (0, 0), aims for (3, 3), and
+maintains internal information using position, visited, known, and route. Position represents
+the agent's current cell, visited stores cells already explored, known stores the observed
+condition of discovered neighbors, and route acts as a stack for navigation and backtracking.
+The world is sensed locally rather than learned by a machine-learning algorithm.
+
+The directions are tried in the fixed order Right, Down, Left, and Up. When a neighboring cell
+is inside the grid and has not been visited, it is remembered and, if free, selected as the next
+position. If no valid unexplored neighbor exists, the agent is at a dead end and removes the
+latest cell from the route stack, then moves back to the previous cell. This differs from a
+simple reflex agent because the program maintains an internal model of the environment.
+
+It demonstrates internal state, environment representation, sensing, exploration, visited
+states, and backtracking, while stopping only when the goal is reached.
+"""
